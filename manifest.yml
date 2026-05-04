@@ -1,0 +1,24 @@
+modules:
+  confluence:contextMenu:
+    - key: create-jira-issue-context-menu
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: "Create Jira Issue"
+  function:
+    - key: resolver
+      handler: index.handler
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/997b4a3f-4caa-429a-9d24-f399fef16a11
